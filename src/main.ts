@@ -1,1 +1,138 @@
 import './style.css'
+
+type GameState = 'idle' | 'waiting' | 'showing' | 'gameover'
+
+class Game {
+  private state: GameState = 'idle'
+  private score: number = 0
+  private currentLetter: 'A' | 'B' | null = null
+  private showTimeout: ReturnType<typeof setTimeout> | null = null
+  private responseTimeout: ReturnType<typeof setTimeout> | null = null
+
+  private readonly letterSquare = document.getElementById('letter-square')!
+  private readonly messageEl = document.getElementById('message')!
+  private readonly scoreEl = document.getElementById('score')!
+  private readonly startBtn = document.getElementById('start-btn')!
+
+  constructor() {
+    this.startBtn.addEventListener('click', () => this.start())
+    document.addEventListener('keydown', (e) => this.handleKeyPress(e))
+  }
+
+  private randomLetter(): 'A' | 'B' {
+    return Math.random() < 0.5 ? 'A' : 'B'
+  }
+
+  private randomDelay(min: number, max: number): number {
+    return Math.random() * (max - min) + min
+  }
+
+  private updateUI() {
+    this.scoreEl.textContent = this.score.toString()
+
+    switch (this.state) {
+      case 'idle':
+        this.letterSquare.textContent = ''
+        this.messageEl.textContent = 'Press Start to play'
+        this.startBtn.textContent = 'Start Game'
+        this.startBtn.style.display = 'inline-block'
+        this.letterSquare.classList.remove('active')
+        break
+
+      case 'waiting':
+        this.letterSquare.textContent = ''
+        this.messageEl.textContent = 'Get ready...'
+        this.startBtn.style.display = 'none'
+        this.letterSquare.classList.remove('active')
+        break
+
+      case 'showing':
+        this.letterSquare.textContent = this.currentLetter!
+        this.messageEl.textContent = 'Press the key!'
+        this.letterSquare.classList.add('active')
+        break
+
+      case 'gameover':
+        this.messageEl.textContent = `Game Over! Final Score: ${this.score}`
+        this.startBtn.textContent = 'Play Again'
+        this.startBtn.style.display = 'inline-block'
+        this.letterSquare.classList.remove('active')
+        break
+    }
+  }
+
+  private clearTimers() {
+    if (this.showTimeout) {
+      clearTimeout(this.showTimeout)
+      this.showTimeout = null
+    }
+    if (this.responseTimeout) {
+      clearTimeout(this.responseTimeout)
+      this.responseTimeout = null
+    }
+  }
+
+  private start() {
+    this.clearTimers()
+    this.state = 'idle'
+    this.score = 0
+    this.currentLetter = null
+    this.updateUI()
+
+    this.state = 'waiting'
+    this.updateUI()
+
+    const delay = this.randomDelay(1000, 5000)
+    this.showTimeout = setTimeout(() => {
+      this.showLetter()
+    }, delay)
+  }
+
+  private showLetter() {
+    this.state = 'showing'
+    this.currentLetter = this.randomLetter()
+    this.updateUI()
+
+    this.responseTimeout = setTimeout(() => {
+      this.gameOver()
+    }, 3000)
+  }
+
+  private handleKeyPress(e: KeyboardEvent) {
+    if (e.key !== 'a' && e.key !== 'b' && e.key !== 'A' && e.key !== 'B') {
+      return
+    }
+
+    if (this.state !== 'showing') {
+      if (this.state !== 'idle' && this.state !== 'gameover') {
+        this.gameOver()
+      }
+      return
+    }
+
+    const key = e.key.toUpperCase() as 'A' | 'B'
+
+    if (key !== this.currentLetter) {
+      this.gameOver()
+      return
+    }
+
+    this.score++
+    this.clearTimers()
+    this.state = 'waiting'
+    this.updateUI()
+
+    const delay = this.randomDelay(1000, 5000)
+    this.showTimeout = setTimeout(() => {
+      this.showLetter()
+    }, delay)
+  }
+
+  private gameOver() {
+    this.clearTimers()
+    this.state = 'gameover'
+    this.updateUI()
+  }
+}
+
+new Game()

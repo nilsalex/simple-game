@@ -6,7 +6,15 @@
     <title>simple-game</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div class="container">
+        <h1>Letter Game</h1>
+        <p class="score">Score: <span id="score">0</span></p>
+        <div class="square" id="letter-square"></div>
+        <div class="message" id="message"></div>
+        <button id="start-btn" class="start-btn">Start Game</button>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
