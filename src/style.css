@@ -84,21 +84,8 @@ h1 {
   transform-origin: left;
 }
 
-.progress-bar.pulsating {
-  animation: pulsate 1s ease-in-out infinite;
-}
-
 .progress-bar.countdown {
   animation: countdown 3s linear forwards;
-}
-
-@keyframes pulsate {
-  0%, 100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
 }
 
 @keyframes countdown {

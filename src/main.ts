@@ -51,8 +51,6 @@ class Game {
         this.letterSquare.classList.add('waiting')
         this.progressContainer.classList.add('visible')
         this.progressBar.className = 'progress-bar'
-        void this.progressBar.offsetWidth
-        this.progressBar.className = 'progress-bar pulsating'
         break
 
       case 'showing':
