@@ -33,7 +33,7 @@ class Game {
     switch (this.state) {
       case 'idle':
         this.letterSquare.textContent = ''
-        this.messageEl.textContent = 'Press Start to play'
+        this.messageEl.textContent = 'Press Start or Space to play'
         this.startBtn.textContent = 'Start Game'
         this.startBtn.style.display = 'inline-block'
         this.letterSquare.classList.remove('active')
@@ -53,7 +53,7 @@ class Game {
         break
 
       case 'gameover':
-        this.messageEl.textContent = `Game Over! Final Score: ${this.score}`
+        this.messageEl.textContent = `Game Over! Final Score: ${this.score}. Press Space to play again`
         this.startBtn.textContent = 'Play Again'
         this.startBtn.style.display = 'inline-block'
         this.letterSquare.classList.remove('active')
@@ -99,6 +99,13 @@ class Game {
   }
 
   private handleKeyPress(e: KeyboardEvent) {
+    if (e.key === ' ') {
+      if (this.state === 'idle' || this.state === 'gameover') {
+        this.start()
+      }
+      return
+    }
+
     if (e.key !== 'a' && e.key !== 'b' && e.key !== 'A' && e.key !== 'B') {
       return
     }
