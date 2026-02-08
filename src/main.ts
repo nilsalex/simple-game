@@ -13,6 +13,8 @@ class Game {
   private readonly messageEl = document.getElementById('message')!
   private readonly scoreEl = document.getElementById('score')!
   private readonly startBtn = document.getElementById('start-btn')!
+  private readonly progressBar = document.getElementById('progress-bar')!
+  private readonly progressContainer = document.querySelector('.progress-container')!
 
   constructor() {
     this.startBtn.addEventListener('click', () => this.start())
@@ -37,6 +39,8 @@ class Game {
         this.startBtn.textContent = 'Start Game'
         this.startBtn.style.display = 'inline-block'
         this.letterSquare.classList.remove('active')
+        this.progressContainer.classList.remove('visible')
+        this.progressBar.className = 'progress-bar'
         break
 
       case 'waiting':
@@ -44,12 +48,18 @@ class Game {
         this.messageEl.textContent = 'Get ready...'
         this.startBtn.style.display = 'none'
         this.letterSquare.classList.remove('active')
+        this.progressContainer.classList.add('visible')
+        this.progressBar.className = 'progress-bar'
+        void this.progressBar.offsetWidth
+        this.progressBar.className = 'progress-bar pulsating'
         break
 
       case 'showing':
         this.letterSquare.textContent = this.currentLetter!
         this.messageEl.textContent = 'Press the key!'
         this.letterSquare.classList.add('active')
+        this.progressContainer.classList.add('visible')
+        this.progressBar.className = 'progress-bar countdown'
         break
 
       case 'gameover':
@@ -57,6 +67,8 @@ class Game {
         this.startBtn.textContent = 'Play Again'
         this.startBtn.style.display = 'inline-block'
         this.letterSquare.classList.remove('active')
+        this.progressContainer.classList.remove('visible')
+        this.progressBar.className = 'progress-bar'
         break
     }
   }
@@ -91,6 +103,11 @@ class Game {
   private showLetter() {
     this.state = 'showing'
     this.currentLetter = this.randomLetter()
+    
+    this.progressBar.className = 'progress-bar'
+    void this.progressBar.offsetWidth
+    this.progressBar.className = 'progress-bar countdown'
+    
     this.updateUI()
 
     this.responseTimeout = setTimeout(() => {
