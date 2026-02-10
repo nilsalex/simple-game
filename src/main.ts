@@ -38,7 +38,8 @@ class Game {
         this.letterSquare.textContent = ''
         this.messageEl.textContent = 'Press Start or Space to play'
         this.startBtn.textContent = 'Start Game'
-        this.startBtn.style.display = 'inline-block'
+        this.startBtn.style.opacity = '1'
+        this.startBtn.style.pointerEvents = 'auto'
         this.letterSquare.classList.remove('active', 'waiting')
         this.progressContainer.classList.remove('visible')
         this.progressBar.className = 'progress-bar'
@@ -47,7 +48,8 @@ class Game {
       case 'waiting':
         this.letterSquare.textContent = ''
         this.messageEl.textContent = 'Get ready...'
-        this.startBtn.style.display = 'none'
+        this.startBtn.style.opacity = '0'
+        this.startBtn.style.pointerEvents = 'none'
         this.letterSquare.classList.remove('active')
         this.letterSquare.classList.add('waiting')
         this.progressContainer.classList.add('visible')
@@ -66,7 +68,8 @@ class Game {
       case 'gameover':
         this.messageEl.textContent = `Game Over! Final Score: ${this.score}. Press Space to play again`
         this.startBtn.textContent = 'Play Again'
-        this.startBtn.style.display = 'inline-block'
+        this.startBtn.style.opacity = '1'
+        this.startBtn.style.pointerEvents = 'auto'
         this.letterSquare.classList.remove('active', 'waiting')
         this.progressContainer.classList.remove('visible')
         this.progressBar.className = 'progress-bar'
