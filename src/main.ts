@@ -15,6 +15,7 @@ class Game {
   private readonly startBtn = document.getElementById('start-btn')!
   private readonly progressBar = document.getElementById('progress-bar')!
   private readonly progressContainer = document.querySelector('.progress-container')!
+  private readonly feedbackContainer = document.getElementById('feedback-container')!
 
   constructor() {
     this.startBtn.addEventListener('click', () => this.start())
@@ -129,6 +130,7 @@ class Game {
 
     if (this.state !== 'showing') {
       if (this.state !== 'idle' && this.state !== 'gameover') {
+        this.showFeedback(e.key, false)
         this.gameOver()
       }
       return
@@ -137,10 +139,12 @@ class Game {
     const key = e.key.toUpperCase() as 'A' | 'B'
 
     if (key !== this.currentLetter) {
+      this.showFeedback(e.key, false)
       this.gameOver()
       return
     }
 
+    this.showFeedback(e.key, true)
     this.score++
     this.clearTimers()
     this.state = 'waiting'
@@ -156,6 +160,17 @@ class Game {
     this.clearTimers()
     this.state = 'gameover'
     this.updateUI()
+  }
+
+  private showFeedback(key: string, correct: boolean) {
+    const feedbackItem = document.createElement('div')
+    feedbackItem.className = `feedback-item ${correct ? 'correct' : 'incorrect'}`
+    feedbackItem.textContent = `${key.toUpperCase()} - ${correct ? '✓' : '✗'}`
+    this.feedbackContainer.appendChild(feedbackItem)
+
+    setTimeout(() => {
+      feedbackItem.remove()
+    }, 2000)
   }
 }
 
