@@ -9,12 +9,12 @@ class Game {
   private showTimeout: ReturnType<typeof setTimeout> | null = null
   private responseTimeout: ReturnType<typeof setTimeout> | null = null
 
-  private readonly letterSquare = document.getElementById('letter-square')!
+  private readonly letterSquare = document.getElementById('letter-square')! as HTMLElement
   private readonly messageEl = document.getElementById('message')!
   private readonly scoreEl = document.getElementById('score')!
   private readonly startBtn = document.getElementById('start-btn')!
   private readonly progressBar = document.getElementById('progress-bar')!
-  private readonly progressContainer = document.querySelector('.progress-container')!
+  private readonly progressContainer = document.querySelector('.progress-container')! as HTMLElement
   private readonly feedbackContainer = document.getElementById('feedback-container')!
 
   constructor() {
@@ -38,9 +38,12 @@ class Game {
         this.letterSquare.textContent = ''
         this.messageEl.textContent = 'Press Start or Space to play'
         this.startBtn.textContent = 'Start Game'
+        this.startBtn.style.transition = ''
         this.startBtn.style.opacity = '1'
         this.startBtn.style.pointerEvents = 'auto'
+        this.letterSquare.style.transition = ''
         this.letterSquare.classList.remove('active', 'waiting')
+        this.progressContainer.style.transition = ''
         this.progressContainer.classList.remove('visible')
         this.progressBar.className = 'progress-bar'
         break
@@ -48,10 +51,13 @@ class Game {
       case 'waiting':
         this.letterSquare.textContent = ''
         this.messageEl.textContent = 'Get ready...'
+        this.startBtn.style.transition = ''
         this.startBtn.style.opacity = '0'
         this.startBtn.style.pointerEvents = 'none'
+        this.letterSquare.style.transition = ''
         this.letterSquare.classList.remove('active')
         this.letterSquare.classList.add('waiting')
+        this.progressContainer.style.transition = ''
         this.progressContainer.classList.add('visible')
         this.progressBar.className = 'progress-bar'
         break
@@ -59,8 +65,10 @@ class Game {
       case 'showing':
         this.letterSquare.textContent = this.currentLetter!
         this.messageEl.textContent = 'Press the key!'
+        this.letterSquare.style.transition = ''
         this.letterSquare.classList.add('active')
         this.letterSquare.classList.remove('waiting')
+        this.progressContainer.style.transition = ''
         this.progressContainer.classList.add('visible')
         this.progressBar.className = 'progress-bar countdown'
         break
@@ -68,9 +76,12 @@ class Game {
       case 'gameover':
         this.messageEl.textContent = `Game Over! Final Score: ${this.score}. Press Space to play again`
         this.startBtn.textContent = 'Play Again'
+        this.startBtn.style.transition = 'none'
         this.startBtn.style.opacity = '1'
         this.startBtn.style.pointerEvents = 'auto'
+        this.letterSquare.style.transition = 'none'
         this.letterSquare.classList.remove('active', 'waiting')
+        this.progressContainer.style.transition = 'none'
         this.progressContainer.classList.remove('visible')
         this.progressBar.className = 'progress-bar'
         break
